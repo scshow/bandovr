@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#140b0b">
+  <meta name="description" content="翻轉紅棚沉浸式辦桌・360° VR 互動頁面">
+  <title>翻轉紅棚｜沉浸式辦桌 VR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+  <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="experience" aria-label="翻轉紅棚沉浸式辦桌 VR 體驗">
+    <a-scene id="scene" embedded renderer="colorManagement: true; antialias: true" vr-mode-ui="enabled: false" loading-screen="enabled: false">
+      <a-assets>
+        <img id="panorama" src="assets/banquet-panorama.jpg" crossorigin="anonymous">
+      </a-assets>
+      <a-sky id="sky" src="#panorama" rotation="0 -90 0"></a-sky>
+      <a-entity id="cameraRig"><a-camera id="camera" position="0 1.6 0" look-controls="pointerLockEnabled: false; touchEnabled: true" wasd-controls="enabled: false"></a-camera></a-entity>
+    </a-scene>
+    <div class="topbar"><div class="brand"><span class="brand-mark">囍</span><span>翻轉紅棚</span></div><button id="vrButton" class="pill-button" type="button"><span class="vr-icon">◉</span>進入 VR</button></div>
+    <section class="intro" id="introPanel"><p class="eyebrow">IMMERSIVE BANQUET · 360° EXPERIENCE</p><h1>翻轉紅棚<br><em>沉浸式辦桌</em></h1><p class="intro-copy">轉身，讓整座紅棚宴席在你眼前展開。<br>拖曳或滑動視角，探索完整 360° 環景。</p><button id="startButton" class="primary-button" type="button">開始探索 <span>↗</span></button><div class="hint-row"><span class="dot"></span>支援手機觸控、滑鼠拖曳與 VR 眼鏡</div></section>
+    <aside class="hud" id="hud" aria-live="polite"><div class="hud-label"><span class="live-dot"></span>360° LIVE TABLE</div><div class="hud-title">紅棚宴席<br><span>正在開席</span></div><div class="hud-divider"></div><div class="hud-tip">拖曳或滑動視角<br><b>自由探索整座宴席</b></div></aside>
+    <div id="toast" class="toast" role="status"></div>
+    <div class="bottom-hint"><span>拖曳探索</span><span class="line"></span><span>右上角 VR 按鈕開啟左右眼模式</span></div><div class="mode-badge" id="modeBadge">一般視角</div>
+  </main><script src="script.js"></script>
+</body></html>
